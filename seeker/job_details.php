@@ -7,13 +7,13 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] != 'job_seeker') {
 }
 
 include_once "../includes/db.php";
-include_once "../includes/header.php";
+include_once "../includes/functions.php";
 
-if (!isset($_GET['id'])) {
+if (!isset($_GET['id']) || !is_numeric($_GET['id'])) {
     die("Job not found");
 }
 
-$id = mysqli_real_escape_string($conn, $_GET['id']);
+$id = (int) $_GET['id'];
 
 $sql = "SELECT jobs.*, companies.company_name, categories.category_name
 FROM jobs
@@ -28,6 +28,12 @@ if (mysqli_num_rows($result) == 0) {
 }
 
 $job = mysqli_fetch_assoc($result);
+
+// حفظ آخر وظيفة تمت مشاهدتها عشان رابط "View Job" في القائمة العلوية يفتحها مباشرة
+$_SESSION['last_viewed_job_id'] = $job['id'];
+
+include_once "../includes/header.php";
+include_once "../includes/nav-seeker.php";
 ?>
 
 <style>

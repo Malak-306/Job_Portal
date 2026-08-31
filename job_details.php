@@ -56,6 +56,9 @@ if (mysqli_num_rows($result) == 0) {
 
 $job = mysqli_fetch_assoc($result);
 $companyName = $job['company_name'] ?? 'Company';
+
+// حفظ آخر وظيفة تمت مشاهدتها عشان رابط "View Job" في القائمة العلوية يفتحها مباشرة
+$_SESSION['last_viewed_job_id'] = $job['id'];
 ?>
 
 <!-- Bootstrap CDN & Icons -->

@@ -322,6 +322,16 @@ ob_start();
                             </a>
                         </li>
 
+                        <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'job_seeker'): ?>
+                        <!-- View Job (always available from the navbar, no need to click into a listing first) -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="<?= !empty($_SESSION['last_viewed_job_id']) ? '/Jop-Portal/seeker/job_details.php?id=' . (int) $_SESSION['last_viewed_job_id'] : '/Jop-Portal/seeker/jobs.php'; ?>">
+                                <i class="bi bi-eye"></i>
+                                <span>View Job</span>
+                            </a>
+                        </li>
+                        <?php endif; ?>
+
                         <!-- Profile -->
                         <li class="nav-item">
                             <a class="nav-link" href="<?= $profileLink; ?>">
